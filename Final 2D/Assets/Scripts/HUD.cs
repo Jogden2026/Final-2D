@@ -11,12 +11,10 @@ public class HUD : MonoBehaviour
     [SerializeField] private TMP_Text _rarePointsText;
     [SerializeField] private TMP_Text _timerText;
 
-    // Add member variables for all of the Text you'll need to update.
-
     private List<ChecklistItemUI> _checklistItems = new List<ChecklistItemUI>();
 
     // ------------------------------------------------------------------------
-    public void SetRequiredItems (List<GameObject> items)
+    public void SetRequiredItems(List<GameObject> items)
     {
         foreach (GameObject item in items)
         {
@@ -24,14 +22,6 @@ public class HUD : MonoBehaviour
             newItem.SetItem(item);
             _checklistItems.Add(newItem);
         }
-        
-        
-        
-        // For every entry in 'items',
-        //      create a new ChecklistItemUI GameObject.
-        // Set its parent to _checklistParent.
-        // Use the correct method in ChecklistItemUI to setup its required item.
-        
     }
 
     // ------------------------------------------------------------------------
@@ -45,20 +35,14 @@ public class HUD : MonoBehaviour
                 break;
             }
         }
-        
-        
-        
-        // Find the ChecklistItem in _checklistItems whose required item is the
-        //      'item' input for this method.
-        // Tell that item we found it!
     }
 
     // ------------------------------------------------------------------------
     public void UpdatePointsText(int commonPoints, int uncommonPoints, int rarePoints)
     {
-        if (_commonPointsText != null) _commonPointsText.text = commonPoints.ToString();
-        if (_uncommonPointsText != null) _uncommonPointsText.text = uncommonPoints.ToString();
-        if (_rarePointsText != null) _rarePointsText.text = rarePoints.ToString();
+        if (_commonPointsText != null) _commonPointsText.text = $"Common: {commonPoints}";
+        if (_uncommonPointsText != null) _uncommonPointsText.text = $"Uncommon: {uncommonPoints}";
+        if (_rarePointsText != null) _rarePointsText.text = $"Rare: {rarePoints}";
     }
 
     // ------------------------------------------------------------------------
@@ -66,7 +50,7 @@ public class HUD : MonoBehaviour
     {
         if (_timerText != null)
         {
-            _timerText.text = Mathf.CeilToInt(timeLeft).ToString();
+            _timerText.text = Mathf.CeilToInt(Mathf.Max(0f, timeLeft)).ToString();
         }
     }
 }
